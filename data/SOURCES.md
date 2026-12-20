@@ -22,3 +22,5 @@ the 2019 MTD Ridership Study. Cost per hour and average ride length come from th
 Database, report year 2025.
 
 `assumptions.json` lists every number we had to choose, with a range and a reason.
+
+To rebuild everything from these files, run `npm run data`, `calibrate`, `plan` and `validate` in order.
