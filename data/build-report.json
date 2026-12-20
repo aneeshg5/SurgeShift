@@ -1,0 +1,205 @@
+{
+  "timetable": {
+    "worstStopOffset": 45.415984563390005,
+    "singleStopTrips": 185,
+    "repairs": {
+      "RUBY EVENING": [
+        "UNICTGRV:9"
+      ],
+      "RUBY SUNDAY": [
+        "UNICTGRV:9"
+      ],
+      "RUBY EVENING SATURDAY": [
+        "UNICTGRV:9"
+      ],
+      "YELLOW LATE NIGHT SATURDAY": [
+        "E14:2"
+      ],
+      "YELLOW LATE NIGHT SUNDAY": [
+        "E14:2"
+      ],
+      "LIME SATURDAY": [
+        "JOHNDGWD:1",
+        "JOHNGLDVW:1",
+        "WLMGLDVW:4",
+        "WLMBRNTWD:3",
+        "WLMDNCN:3"
+      ],
+      "LIME SUNDAY": [
+        "JOHNDGWD:1",
+        "JOHNGLDVW:1",
+        "WLMGLDVW:4",
+        "WLMBRNTWD:3",
+        "WLMDNCN:3",
+        "DNCNSWOOD:4"
+      ],
+      "YELLOW LATE NIGHT": [
+        "E14:2"
+      ],
+      "LIME EVENING": [
+        "JOHNDGWD:1",
+        "JOHNGLDVW:1",
+        "WLMGLDVW:4",
+        "WLMBRNTWD:3",
+        "WLMDNCN:3",
+        "DNCNSWOOD:4"
+      ],
+      "LIME EVENING SATURDAY": [
+        "JOHNDGWD:1",
+        "JOHNGLDVW:1",
+        "WLMGLDVW:4",
+        "WLMBRNTWD:3",
+        "WLMDNCN:3"
+      ],
+      "ORANGEHOPPER": [
+        "UNICTGRV:9"
+      ],
+      "YELLOWHOPPER": [
+        "E14:2"
+      ],
+      "RUBY SATURDAY": [
+        "UNICTGRV:9"
+      ],
+      "YELLOW": [
+        "E14:1"
+      ],
+      "GREEN SATURDAY": [
+        "PLASTIPAK:9"
+      ],
+      "GREY ALT": [
+        "JMS:9",
+        "CRSNTWLM:4"
+      ],
+      "LAVENDER ALT": [
+        "TLSNINTER:4",
+        "JMS:9"
+      ],
+      "GOLD": [
+        "E14:2"
+      ],
+      "GOLDHOPPER": [
+        "E14:2"
+      ],
+      "YELLOW ALT": [
+        "CRSNTWLM:4",
+        "JMS:9"
+      ],
+      "CHERRY ALT": [
+        "JMS:9"
+      ],
+      "BROWN ALT": [
+        "JMS:1"
+      ],
+      "PINK ALT": [
+        "JMS:1",
+        "JMS:9"
+      ],
+      "BROWN": [
+        "JMS:9"
+      ]
+    }
+  },
+  "classes": {
+    "meetings": 10451,
+    "counted": 9239,
+    "unplaced": {
+      "Location Pending": 399,
+      "n.a.": 603,
+      "1207 W Oregon": 18,
+      "1205 W Oregon": 8,
+      "South Farms": 3,
+      "Krannert Art Museum": 5,
+      "Architecture Annex": 2,
+      "Danville IL": 1,
+      "Nat Center for Suprcomp Appl": 1,
+      "200 S Wacker": 22,
+      "Illini Center": 4,
+      "907 1/2 W Nevada": 13,
+      "Storefront Studio": 9,
+      "Inst Gov & Public Affairs Bldg": 2,
+      "Art-East Annex, Studio 2": 8,
+      "901 W Oregon": 16,
+      "Pennsylvania Lounge Bld - PAR": 3,
+      "FAR Meeting Space": 1,
+      "Richmond Studio": 9,
+      "Illinois Street Residence Lng": 23,
+      "Outdoor Space": 8,
+      "Lincoln Avenue Residence Hall": 1,
+      "Washington DC": 1,
+      "1010 W Nevada": 50,
+      "805 W Pennsylvania": 2
+    }
+  },
+  "targets": {
+    "hours": {
+      "Weekday|YELLOWHOPPER": 1.02,
+      "Weekday|GOLDHOPPER": 0.98,
+      "Weekday|TEAL": 0.99,
+      "Weekday|SILVER": 1,
+      "Weekday|RAVEN": 0.99,
+      "Weekday|ILLINI": 0.98,
+      "Weekday|LINK": 0.98,
+      "Weekday|YELLOW": 1.02,
+      "Weekday|RED": 0.98,
+      "Weekday|LAVENDER": 0.9,
+      "Weekday|BLUE": 0.97,
+      "Weekday|GREEN": 0.98,
+      "Weekday|GREENHOPPER": 0.99,
+      "Weekday|ORANGE": 0.97,
+      "Weekday|ORANGEHOPPER": 1,
+      "Weekday|GREY": 0.96,
+      "Weekday|BRONZE": 0.98,
+      "Weekday|BROWN": 0.92,
+      "Weekday|GOLD": 0.98,
+      "Weekday|NAVY": 0.97,
+      "Weekday|PINK": 0.91,
+      "Weekday|CHERRY": 1.11,
+      "Weekday|TEAL EVENING": 1,
+      "Weekday|TEAL LATE NIGHT": 0.99,
+      "Weekday|SILVER LATE NIGHT": 0.99,
+      "Weekday|SILVER EVENING": 1,
+      "Weekday|ILLINI EVENING": 0.98,
+      "Weekday|GREEN EVENING": 1,
+      "Weekday|GREEN LATE NIGHT": 0.99,
+      "Weekday|GREENHOPPER EVENING": 0.99,
+      "Weekday|GREY EVENING": 0.99,
+      "Weekday|YELLOW EVENING": 0.99,
+      "Weekday|YELLOW LATE NIGHT": 1,
+      "Weekday|RUBY EVENING": 1,
+      "Weekday|LIME EVENING": 0.94,
+      "Saturday|TEAL": 0.99,
+      "Saturday|SILVER": 0.99,
+      "Saturday|ILLINI": 0.98,
+      "Saturday|RED": 0.99,
+      "Saturday|LAVENDER": 0.98,
+      "Saturday|GREEN": 0.97,
+      "Saturday|GREY": 0.96,
+      "Saturday|YELLOW": 0.98,
+      "Saturday|RUBY": 0.99,
+      "Saturday|LIME": 0.99,
+      "Saturday|TEAL EVENING": 1,
+      "Saturday|SILVER EVENING": 1,
+      "Saturday|ILLINI EVENING": 0.98,
+      "Saturday|GREEN EVENING": 0.98,
+      "Saturday|GREENHOPPER EVENING": 1,
+      "Saturday|GREY EVENING": 0.97,
+      "Saturday|YELLOW EVENING": 0.98,
+      "Saturday|RUBY EVENING": 1,
+      "Saturday|LIME EVENING": 1,
+      "Sunday|TEAL": 0.98,
+      "Sunday|SILVER": 0.98,
+      "Sunday|ILLINI": 0.98,
+      "Sunday|LAVENDER": 0.97,
+      "Sunday|GREEN": 0.97,
+      "Sunday|GREY": 0.98,
+      "Sunday|YELLOW": 0.98,
+      "Sunday|RUBY": 1,
+      "Sunday|LIME": 0.97,
+      "Sunday|TEAL LATE NIGHT": 1,
+      "Sunday|SILVER EVENING": 0.99,
+      "Sunday|ILLINI EVENING": 0.98,
+      "Sunday|GREEN LATE NIGHT": 1,
+      "Sunday|YELLOW LATE NIGHT": 1
+    }
+  }
+}

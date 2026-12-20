@@ -1,0 +1,69 @@
+day_type,period,route_number,route_name,passengers,revenue_hours,revenue_miles,variant
+Weekday,Daytime,1,Yellow Hopper,70314,587.15,5523.58,YELLOWHOPPER
+Weekday,Daytime,10,Gold Hopper,25466,223.08,2807.59,GOLDHOPPER
+Weekday,Daytime,12,Teal,100624,789.77,8346.02,TEAL
+Weekday,Daytime,13,Silver,90444,667.98,7833.36,SILVER
+Weekday,Daytime,21,Raven,11906,199.5,2099.0,RAVEN
+Weekday,Daytime,22,Illini,276257,1864.37,19648.85,ILLINI
+Weekday,Daytime,24,Link,43937,609.02,7070.02,LINK
+Weekday,Daytime,1,Yellow,64383,1206.57,14902.35,YELLOW
+Weekday,Daytime,2,Red,47185,1176.55,15387.78,RED
+Weekday,Daytime,3,Lavender,18572,612.92,8397.07,LAVENDER
+Weekday,Daytime,4,Blue,25192,525.55,6539.92,BLUE
+Weekday,Daytime,5,Green,63146,1263.98,16407.35,GREEN
+Weekday,Daytime,5,Green Hopper,41734,698.23,9231.0,GREENHOPPER
+Weekday,Daytime,6,Orange,16622,736.96,9757.68,ORANGE
+Weekday,Daytime,6,Orange Hopper,7402,273.3,3360.34,ORANGEHOPPER
+Weekday,Daytime,7,Grey,30899,1065.65,14886.37,GREY
+Weekday,Daytime,8,Bronze,7941,311.03,4549.33,BRONZE
+Weekday,Daytime,9,Brown,42357,1213.91,16729.14,BROWN
+Weekday,Daytime,10,Gold,65310,1090.39,14022.46,GOLD
+Weekday,Daytime,14,Navy,11000,452.77,8149.23,NAVY
+Weekday,Daytime,16,Pink,9570,638.53,11441.46,PINK
+Weekday,Daytime,17,Cherry,30363,734.55,10474.03,CHERRY
+Weekday,Evening,120,Teal,17939,189.88,2209.81,TEAL EVENING
+Weekday,Evening,120,Teal,2109,101.4,1179.91,TEAL LATE NIGHT
+Weekday,Evening,130,Silver,2288,110.18,1305.03,SILVER LATE NIGHT
+Weekday,Evening,130,Silver,12451,157.37,1869.53,SILVER EVENING
+Weekday,Evening,220,Illini,77323,1006.05,11899.07,ILLINI EVENING
+Weekday,Evening,50,Green,13595,334.95,4786.94,GREEN EVENING
+Weekday,Evening,50,Green,3788,101.68,1390.05,GREEN LATE NIGHT
+Weekday,Evening,50,Green Hopper,11560,234.83,3169.85,GREENHOPPER EVENING
+Weekday,Evening,70,Grey,5002,335.68,4872.28,GREY EVENING
+Weekday,Evening,100,Yellow,19591,477.05,6227.09,YELLOW EVENING
+Weekday,Evening,100,Yellow,1352,117.02,1642.87,YELLOW LATE NIGHT
+Weekday,Evening,110,Ruby,931,75.95,1291.66,RUBY EVENING
+Weekday,Evening,180,Lime,1276,164.85,3183.7,LIME EVENING
+Saturday,Daytime,120,Teal,7848,94.53,1025.37,TEAL
+Saturday,Daytime,130,Silver,8577,73.0,872.89,SILVER
+Saturday,Daytime,220,Illini,11407,79.6,897.14,ILLINI
+Saturday,Daytime,20,Red,6301,114.67,1575.67,RED
+Saturday,Daytime,30,Lavender,1760,87.13,1360.89,LAVENDER
+Saturday,Daytime,50,Green,10101,181.57,2354.38,GREEN
+Saturday,Daytime,70,Grey,5176,187.43,2565.32,GREY
+Saturday,Daytime,100,Yellow,12180,200.67,2597.75,YELLOW
+Saturday,Daytime,110,Ruby,737,42.53,752.55,RUBY
+Saturday,Daytime,180,Lime,743,84.17,1516.71,LIME
+Saturday,Evening,120,Teal,3159,58.8,642.32,TEAL EVENING
+Saturday,Evening,130,Silver,3266,63.4,749.94,SILVER EVENING
+Saturday,Evening,220,Illini,19896,257.75,3129.13,ILLINI EVENING
+Saturday,Evening,50,Green,5133,90.13,1245.16,GREEN EVENING
+Saturday,Evening,50,Green Hopper,2899,40.0,517.55,GREENHOPPER EVENING
+Saturday,Evening,70,Grey,1246,72.55,1002.73,GREY EVENING
+Saturday,Evening,100,Yellow,4836,132.42,1727.02,YELLOW EVENING
+Saturday,Evening,110,Ruby,137,12.53,225.95,RUBY EVENING
+Saturday,Evening,180,Lime,192,30.33,549.2,LIME EVENING
+Sunday,Daytime,120,Teal,6501,69.07,749.69,TEAL
+Sunday,Daytime,130,Silver,7063,63.73,764.43,SILVER
+Sunday,Daytime,220,Illini,9504,67.93,767.59,ILLINI
+Sunday,Daytime,30,Lavender,1435,72.5,1126.88,LAVENDER
+Sunday,Daytime,50,Green,7599,136.35,1765.58,GREEN
+Sunday,Daytime,70,Grey,3443,138.62,1909.55,GREY
+Sunday,Daytime,100,Yellow,10598,157.32,2016.79,YELLOW
+Sunday,Daytime,110,Ruby,535,32.07,575.74,RUBY
+Sunday,Daytime,180,Lime,345,60.27,1140.23,LIME
+Sunday,Evening,120,Teal,4311,69.8,754.03,TEAL LATE NIGHT
+Sunday,Evening,130,Silver,2031,52.1,617.68,SILVER EVENING
+Sunday,Evening,220,Illini,14601,207.87,2531.44,ILLINI EVENING
+Sunday,Evening,50,Green,2063,28.0,366.86,GREEN LATE NIGHT
+Sunday,Evening,100,Yellow,2510,57.07,798.49,YELLOW LATE NIGHT

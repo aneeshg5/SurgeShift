@@ -1,0 +1,18 @@
+{
+  "seatedAndStanding40ft": { "value": 60, "low": 50, "high": 70, "unit": "riders", "why": "MTD's 40-foot buses seat about 34 to 39. Total load including standing is our estimate." },
+  "seatedAndStanding60ft": { "value": 90, "low": 80, "high": 105, "unit": "riders", "why": "Articulated buses seat about 50. Total load including standing is our estimate." },
+  "walkCatchmentMeters": { "value": 450, "low": 350, "high": 600, "unit": "m", "why": "About a six minute walk to a stop." },
+  "busOverWalkMidpointMeters": { "value": 900, "low": 700, "high": 1300, "unit": "m", "why": "Trip distance at which half of people ride instead of walking. The 2019 MTD Ridership Study found walking dominant within a mile of campus and the bus most competitive from one to two miles." },
+  "rideLengthFalloffMeters": { "value": 1750, "low": 1500, "high": 2100, "unit": "m", "why": "How quickly demand falls with distance. Fitted so the average simulated ride is 1.51 miles, the 2025 average MTD reported to the National Transit Database (16,970,903 passenger miles over 11,256,280 trips)." },
+  "classTripShare": { "value": 0.51, "low": 0.45, "high": 0.65, "unit": "share", "why": "Share of student weekday trips that go to or from school, from the 2019 MTD Ridership Study (figure 4-11). It covers all ways of traveling, not only the bus." },
+  "classTravelWindowMinutes": { "value": 40, "low": 20, "high": 90, "unit": "min", "why": "A guess. It matters on busy days: a shorter window puts more riders on the same few buses." },
+  "betweenClassesShare": { "value": 0.35, "low": 0.2, "high": 0.5, "unit": "share", "why": "Share of class arrivals that come from another campus building instead of home." },
+  "studentRideShare": { "value": 0.864, "low": 0.864, "high": 0.864, "unit": "share", "why": "1,265,033 of 1,464,522 fixed-route rides in September 2026 were U of I students (MTD board packet, October 28, 2026, page 9 of the report)." },
+  "patienceMinutes": { "value": 45, "low": 30, "high": 60, "unit": "min", "why": "Riders who wait longer than this give up and are counted as lost." },
+  "dailyDemandSpread": { "value": 0.1, "low": 0.05, "high": 0.15, "unit": "share", "why": "Day-to-day variation around the monthly average." },
+  "gameBusShareBasketball": { "value": 0.04, "low": 0.02, "high": 0.08, "unit": "share", "why": "A guess. No published figure found. MTD may run extra game service that is not in its timetable, which is not modeled." },
+  "gameBusShareFootball": { "value": 0.02, "low": 0.01, "high": 0.05, "unit": "share", "why": "A guess. No published figure found. Higher values overwhelm the Saturday timetable, which suggests most fans walk, drive or use service not modeled here." },
+  "costPerBusHour": { "value": 154.17, "low": 154.17, "high": 154.17, "unit": "USD", "why": "MTD's operating cost per bus revenue hour, report year 2025, National Transit Database. A full average cost, so it likely overstates the cost of one extra trip." },
+  "minimumShiftHours": { "value": 2, "low": 1, "high": 4, "unit": "h", "why": "Shortest paid shift for an extra driver. MTD's labor rules were not checked." },
+  "deadheadSpeedKmh": { "value": 25, "low": 20, "high": 32, "unit": "km/h", "why": "Speed of an empty bus between the garage and its first stop, along a path 1.3 times the straight line." }
+}

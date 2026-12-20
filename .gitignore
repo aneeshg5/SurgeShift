@@ -1,0 +1,12 @@
+# Hackathon code, kept locally for reference. Contains C3-marked files: never publish.
+/reference/
+# Working notes
+/notes/
+node_modules/
+dist/
+.env*
+.DS_Store
+test-results/
+playwright-report/
+# Large downloads, see data/SOURCES.md
+data/raw/bus-positions-*/
