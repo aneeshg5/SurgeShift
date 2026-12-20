@@ -2,7 +2,7 @@
 
 SurgeShift finds where a few extra buses would help most in Champaign-Urbana.
 
-![SurgeShift compared with the current MTD schedule](docs/screenshot.png)
+![Buses moving on the current schedule, then with SurgeShift](docs/demo.gif)
 
 ## Results
 
@@ -44,3 +44,4 @@ Run the tests with `npm test`.
 
 - SurgeShift began as a team project at a C3 AI hackathon and was rebuilt from scratch.
 - It is not affiliated with MTD or the University of Illinois.
+- The code is under the [MIT license](LICENSE). The data keeps its owners' terms.
