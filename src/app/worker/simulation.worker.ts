@@ -1,5 +1,6 @@
 import { crowdedHours } from '../../core/crowding.ts'
-import { runPlan, savingsAcrossVersions, suggestBus } from '../../core/planner.ts'
+import { expectedResults, TEST_VERSIONS, versionsOf } from '../../core/day-plan.ts'
+import { runPlan } from '../../core/planner.ts'
 import { runDay, type Dataset, type Scenario } from '../../core/scenario.ts'
 import { summarize } from '../../core/summary.ts'
 import { loadJson } from '../load-json.ts'
@@ -19,10 +20,8 @@ const dataset: Promise<Dataset> = Promise.all([
   articulatedShare,
 }))
 
-/** Random seeds for checking a plan against other versions of the same day. The app shows seed 1. */
-const OTHER_VERSIONS = [2, 3, 4, 5, 6]
-
 let current: Scenario | undefined
+let tests: Scenario[] = []
 
 function scenarioFor(data: Dataset, date: string): Scenario {
   if (current?.day.date !== date) current = runDay(data, date)
@@ -57,10 +56,9 @@ async function handle(request: Request): Promise<Replies[Request['type']]> {
         crowded: crowdedHours(data.network, plan.trips, plan.result),
       }
     }
-    case 'range':
-      return savingsAcrossVersions(data, request.date, request.buses, OTHER_VERSIONS)
-    case 'suggest':
-      return suggestBus(data, scenario, request.buses) ?? null
+    case 'expect':
+      if (tests[0]?.day.date !== request.date) tests = versionsOf(data, request.date, TEST_VERSIONS)
+      return expectedResults(data, tests, request.buses)
   }
 }
 

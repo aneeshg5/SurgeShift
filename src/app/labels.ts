@@ -33,3 +33,14 @@ export function formatHour(hour: number): string {
   const [from, to] = [short(hour), short(hour + 1)]
   return from.slice(-2) === to.slice(-2) ? `${from.slice(0, -3)} to ${to}` : `${from} to ${to}`
 }
+
+/** "20%", or "0.4%" when a whole number would hide it. */
+export function formatPercent(share: number): string {
+  const percent = 100 * share
+  return `${percent > 0 && percent < 9.95 ? percent.toFixed(1).replace('.0', '') : Math.round(percent)}%`
+}
+
+/** A change with its sign: "−20%" or "+3%". */
+export function signedPercent(share: number): string {
+  return `${share < 0 ? '−' : share > 0 ? '+' : ''}${formatPercent(Math.abs(share))}`
+}

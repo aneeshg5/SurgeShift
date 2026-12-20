@@ -32,6 +32,7 @@ function useWaitingSeries(replay: Replay | undefined, area: number | undefined):
 
 export function Timeline() {
   const scheduled = useStore((s) => s.scheduled)
+  const edited = useStore((s) => s.edited)
   const planned = useStore((s) => s.planned)
   const names = useStore((s) => s.data?.areas.names)
   const area = useStore((s) => (s.selection?.kind === 'stop' ? s.selection.area : undefined))
@@ -60,7 +61,7 @@ export function Timeline() {
           {playing ? 'Pause' : 'Play'}
         </button>
         <output className="clock">{formatClock(time)}</output>
-        <div className="toggle" role="group" aria-label="Speed">
+        <div className="segmented" role="group" aria-label="Speed">
           {SPEEDS.map((option) => (
             <button
               key={option}
@@ -77,7 +78,8 @@ export function Timeline() {
           People waiting {area === undefined ? 'at all stops' : `at ${names?.[area]}`}
           {after.length > 0 && (
             <span className="legend">
-              <i className="key before" /> Scheduled <i className="key after" /> Your plan
+              <i className="key before" /> Current schedule <i className="key after" />{' '}
+              {edited ? 'Your plan' : 'With SurgeShift'}
             </span>
           )}
         </p>
@@ -162,7 +164,7 @@ function Chart({ before, after }: { before: number[]; after: number[] }) {
           style={{ left: Math.min(width - 80, Math.max(80, x(TIMES[index]!))) }}
         >
           {formatClock(TIMES[index]!)}: {formatNumber(before[index]!)}
-          {after.length > 0 && `, ${formatNumber(after[index]!)} with your plan`}
+          {after.length > 0 && `, ${formatNumber(after[index]!)} with the extra buses`}
         </span>
       )}
     </div>

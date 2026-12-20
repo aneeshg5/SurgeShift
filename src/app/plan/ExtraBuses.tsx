@@ -1,9 +1,9 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useMemo, useState } from 'react'
 import type { ExtraBus } from '../../core/extra-bus.ts'
 import { formatClock, HOUR } from '../../core/time.ts'
-import { formatMoney, variantLabel } from '../labels.ts'
+import { variantLabel } from '../labels.ts'
 import { RouteBadge } from '../RouteBadge.tsx'
-import { addBus, addSuggestedBus, setBuses, useStore } from '../store.ts'
+import { addBus, resetPlan, setBuses, useStore } from '../store.ts'
 
 const STARTS = Array.from({ length: 35 }, (_, i) => (6 + i / 2) * HOUR)
 const HOURS = [2, 3, 4, 5, 6]
@@ -12,30 +12,13 @@ export function ExtraBuses() {
   const data = useStore((s) => s.data)!
   const buses = useStore((s) => s.buses)
   const planned = useStore((s) => s.planned)
-  const working = useStore((s) => s.working)
-  const notice = useStore((s) => s.notice)
+  const edited = useStore((s) => s.edited)
   const [adding, setAdding] = useState(false)
-  const section = useRef<HTMLElement>(null)
-  const count = useRef(0)
-
-  // Once a new bus has results, show both, wherever it was added from.
-  const tested = planned?.run.buses.length ?? 0
-  useEffect(() => {
-    if (tested > count.current) section.current?.scrollIntoView({ block: 'start' })
-    count.current = tested
-  }, [tested])
   const change = (id: string, next: Partial<ExtraBus>) =>
     void setBuses(buses.map((bus) => (bus.id === id ? { ...bus, ...next } : bus)))
 
   return (
-    <section ref={section}>
-      <h2>Extra buses</h2>
-      {buses.length === 0 && (
-        <p>
-          Add buses and the same day replays with the same riders, so any change comes from your
-          plan.
-        </p>
-      )}
+    <section>
       <ul className="extras">
         {buses.map((bus) => {
           const pattern = data.network.patterns.find((p) => p.variant === bus.variant)!
@@ -43,7 +26,22 @@ export function ExtraBuses() {
           const service = planned?.run.services[planned.run.buses.findIndex((b) => b.id === bus.id)]
           return (
             <li key={bus.id}>
-              <RouteBadge route={data.network.routes[pattern.route]!} name={name} />
+              <details>
+                <summary aria-label={`Edit the ${name} bus`}>
+                  <RouteBadge route={data.network.routes[pattern.route]!} name={name} />
+                  <span className="quiet">
+                    {service?.trips.length === 0
+                      ? 'Not running then'
+                      : `${formatClock(bus.start)}, ${bus.hours} hours`}
+                  </span>
+                </summary>
+                <ShiftFields
+                  start={bus.start}
+                  hours={bus.hours}
+                  size={bus.size}
+                  onChange={(next) => change(bus.id, next)}
+                />
+              </details>
               <button
                 className="icon"
                 aria-label={`Remove ${name} bus`}
@@ -51,38 +49,14 @@ export function ExtraBuses() {
               >
                 ×
               </button>
-              <ShiftFields
-                start={bus.start}
-                hours={bus.hours}
-                size={bus.size}
-                onChange={(next) => change(bus.id, next)}
-              />
-              {service && (
-                <span className="quiet">
-                  {service.trips.length === 0
-                    ? 'This route does not run then'
-                    : `${service.trips.length} trips, ${formatMoney(service.cost)}`}
-                </span>
-              )}
             </li>
           )
         })}
       </ul>
       {adding && <NewBus onDone={() => setAdding(false)} />}
-      {notice && <p role="status">{notice}</p>}
       <div className="actions">
-        <button
-          className="primary"
-          disabled={working !== undefined}
-          onClick={() => void addSuggestedBus()}
-        >
-          {working === 'suggest'
-            ? 'Testing options'
-            : buses.length
-              ? 'Suggest another'
-              : 'Suggest a bus'}
-        </button>
-        {!adding && <button onClick={() => setAdding(true)}>Choose one</button>}
+        {!adding && <button onClick={() => setAdding(true)}>Add a bus</button>}
+        {edited && <button onClick={() => void resetPlan()}>Use the SurgeShift plan</button>}
       </div>
     </section>
   )

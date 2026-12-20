@@ -1,7 +1,16 @@
+import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { loadDataset } from '../../pipeline/dataset.ts'
-import { scheduleExtraBus } from './extra-bus.ts'
-import { runPlan, suggestBus } from './planner.ts'
+import { scheduleExtraBus, type ExtraBus } from './extra-bus.ts'
+import {
+  expectedResults,
+  planByRule,
+  planDay,
+  TEST_VERSIONS,
+  versionsOf,
+  type Expected,
+} from './day-plan.ts'
+import { runPlan } from './planner.ts'
 import { runDay } from './scenario.ts'
 import { HOUR } from './time.ts'
 
@@ -53,15 +62,29 @@ describe('adding buses', () => {
     expect(plan.result.riderTrip.length).toBe(weekday.riders.count)
   })
 
-  it('suggests a bus that really lowers waiting, and nothing on a quiet day', () => {
-    const suggestion = suggestBus(data, weekday, [])!
-    const plan = runPlan(data, weekday, [suggestion])
-    expect(plan.after.totalWaitHours).toBeLessThan(plan.before.totalWaitHours)
-    expect(plan.after.passedUp).toBeLessThan(plan.before.passedUp)
+  it('plans buses that help on versions of the day it has not seen', () => {
+    const planning = versionsOf(data, '2026-10-14', [1, 2])
+    const unseen = versionsOf(data, '2026-10-14', [21, 22])
+    const buses = planDay(data, planning, 2)
+    const { current, plan } = expectedResults(data, unseen, buses)
+    const { plan: rule } = expectedResults(data, unseen, planByRule(data, planning, buses.length))
+    expect(buses.length).toBe(2)
+    expect(plan.passedUp).toBeLessThan(current.passedUp)
+    expect(plan.totalWaitHours).toBeLessThan(rule.totalWaitHours)
+  }, 30_000)
 
+  it('adds nothing on a quiet day', () => {
     const quiet = structuredClone(data)
     for (const target of quiet.targets) target.ridesPerDay *= 0.2
-    const quietDay = runDay(quiet, '2026-10-14')
-    expect(suggestBus(quiet, quietDay, [])).toBeUndefined()
+    expect(planDay(quiet, versionsOf(quiet, '2026-10-14', [1]), 6)).toEqual([])
+  }, 20_000)
+
+  it('matches the saved plans the app shows', () => {
+    const { days } = JSON.parse(readFileSync('public/data/plans.json', 'utf8')) as {
+      days: { date: string; buses: ExtraBus[]; plan: Expected }[]
+    }
+    const day = days.find(({ date }) => date === '2026-10-17')!
+    const versions = versionsOf(data, day.date, TEST_VERSIONS)
+    expect(expectedResults(data, versions, day.buses).plan).toEqual(day.plan)
   }, 20_000)
 })

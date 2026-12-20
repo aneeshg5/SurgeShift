@@ -47,7 +47,7 @@ export function MapView() {
   }, [data])
   useEffect(() => map.current?.setScene(replay, selection, date), [data, replay, selection, date])
   useEffect(() => {
-    if (focus) map.current?.flyToStop(focus.area)
+    if (focus) map.current?.flyTo(focus.position, focus.zoom)
   }, [focus])
 
   return (

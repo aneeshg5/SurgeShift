@@ -17,6 +17,7 @@
     "test:e2e": "playwright test",
     "data:observed": "node pipeline/observed.ts",
     "calibrate": "node pipeline/calibrate.ts",
+    "plan": "node pipeline/plans.ts",
     "validate": "node validation/run.ts"
   },
   "dependencies": {

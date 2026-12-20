@@ -12,20 +12,20 @@ export function CrowdedList() {
   const data = useStore((s) => s.data)!
   const run = useStore(shownReplay)!.run
   const planned = useStore((s) => s.showing === 'planned' && s.planned !== undefined)
-  const scheduled = useStore((s) => s.scheduled!.run.summary.passedUp)
+  const edited = useStore((s) => s.edited)
   const [long, setLong] = useState(false)
   const rows = run.crowded.slice(0, long ? LONG : SHORT)
 
   return (
     <section>
-      <h2>Full buses</h2>
-      <p>
-        {planned && 'With your plan, '}
-        <strong>{formatNumber(run.summary.passedUp)} riders</strong> had to let at least one full
-        bus go by{planned && `, against ${formatNumber(scheduled)} as scheduled`}.
-        {rows.length > 0 &&
-          ' These are the worst hours, with how many times someone was left behind.'}
-      </p>
+      <header className="list-head">
+        <h2>
+          {planned
+            ? `Still full with ${edited ? 'your plan' : 'SurgeShift'}`
+            : 'Full on the current schedule'}
+        </h2>
+        <span className="quiet">Left behind</span>
+      </header>
       <ol className="crowded">
         {rows.map((row) => (
           <CrowdedRow key={`${row.variant}-${row.hour}`} row={row} data={data} />
@@ -79,7 +79,7 @@ function CrowdedRow({
         aria-label={`Add a bus to ${name}, ${formatHour(row.hour)}`}
         onClick={() => void addBus(bus)}
       >
-        Add bus
+        Add
       </button>
     </li>
   )

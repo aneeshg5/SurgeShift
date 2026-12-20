@@ -3,6 +3,7 @@ import type { ExtraBus, ExtraService } from '../../core/extra-bus.ts'
 import type { DayTrip } from '../../core/service-day.ts'
 import type { Riders, SimulationResult } from '../../core/simulator.ts'
 import type { DaySummary } from '../../core/summary.ts'
+import type { Expectation } from '../plans.ts'
 
 export interface DayRun {
   trips: DayTrip[]
@@ -20,15 +21,13 @@ export interface PlanRun extends DayRun {
 export type Request =
   | { type: 'day'; date: string }
   | { type: 'plan'; date: string; buses: ExtraBus[] }
-  | { type: 'range'; date: string; buses: ExtraBus[] }
-  | { type: 'suggest'; date: string; buses: ExtraBus[] }
+  | { type: 'expect'; date: string; buses: ExtraBus[] }
 
 export interface Replies {
   day: { riders: Riders; run: DayRun }
   plan: PlanRun
-  /** Rider hours saved on other random versions of the day, lowest first. */
-  range: number[]
-  suggest: ExtraBus | null
+  /** Average results over versions of the day other than the one on the map. */
+  expect: Expectation
 }
 
 export interface Envelope {

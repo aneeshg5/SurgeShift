@@ -1,13 +1,15 @@
 import { create } from 'zustand'
 import type { Assumptions } from '../core/assumptions.ts'
 import type { ExtraBus } from '../core/extra-bus.ts'
+import type { LngLat } from '../core/geo.ts'
 import type { Network } from '../core/network.ts'
-import type { Places } from '../core/places.ts'
+import type { GameDay, Places } from '../core/places.ts'
 import { coveredDates } from '../core/season.ts'
 import { groupStopAreas, type StopAreas } from '../core/service-day.ts'
 import type { Riders } from '../core/simulator.ts'
 import { clock } from './clock.ts'
 import { loadJson } from './load-json.ts'
+import type { Expectation, Plans } from './plans.ts'
 import { Motion } from './replay/motion.ts'
 import { boardingStops, Waiting } from './replay/waiting.ts'
 import { ask } from './worker/client.ts'
@@ -19,6 +21,7 @@ export interface CityData {
   places: Places
   assumptions: Assumptions
   dates: string[]
+  plans: Plans
 }
 
 /** A simulated day with the lookups needed to replay it. */
@@ -36,7 +39,8 @@ export type Selection =
 
 /** Somewhere to move the map. A new object each time, so repeated requests count. */
 export interface Focus {
-  area: number
+  position: LngLat
+  zoom: number
 }
 
 interface State {
@@ -50,11 +54,12 @@ interface State {
   showing: 'scheduled' | 'planned'
   selection: Selection | undefined
   focus: Focus | undefined
-  working: 'day' | 'plan' | 'suggest' | undefined
-  /** Rider hours the plan saves on other random versions of this day. */
-  range: number[] | undefined
+  working: 'day' | 'plan' | undefined
+  /** True once the planner changes the buses SurgeShift chose. */
+  edited: boolean
+  /** What to expect from the plan. */
+  expected: Expectation | undefined
   mapNotice: string | undefined
-  notice: string | undefined
   error: string | undefined
 }
 
@@ -71,9 +76,9 @@ export const useStore = create<State>(() => ({
   selection: undefined,
   focus: undefined,
   working: 'day',
-  range: undefined,
+  edited: false,
+  expected: undefined,
   mapNotice: undefined,
-  notice: undefined,
   error: undefined,
 }))
 
@@ -107,13 +112,14 @@ function fail(error: unknown): void {
 
 export async function start(): Promise<void> {
   try {
-    const [network, places, assumptions] = await Promise.all([
+    const [network, places, assumptions, plans] = await Promise.all([
       loadJson<Network>('network'),
       loadJson<Places>('places'),
       loadJson<Assumptions>('assumptions'),
+      loadJson<Plans>('plans'),
     ])
     const dates = coveredDates(network)
-    set({ data: { network, areas: groupStopAreas(network), places, assumptions, dates } })
+    set({ data: { network, areas: groupStopAreas(network), places, assumptions, dates, plans } })
     await openDay(get().date)
   } catch (error) {
     fail(error)
@@ -121,7 +127,7 @@ export async function start(): Promise<void> {
 }
 
 export async function openDay(date: string): Promise<void> {
-  set({ date, working: 'day', error: undefined, notice: undefined })
+  set({ date, working: 'day', error: undefined })
   // Stepping quickly through days should only simulate the one it stops on.
   await new Promise((resolve) => setTimeout(resolve, 120))
   if (get().date !== date) return
@@ -132,21 +138,30 @@ export async function openDay(date: string): Promise<void> {
       riders,
       scheduled: replayOf(run, riders),
       planned: undefined,
-      range: undefined,
       buses: [],
       showing: 'scheduled',
       selection: undefined,
-      working: undefined,
     })
+    await resetPlan()
   } catch (error) {
     if (get().date === date) fail(error)
   }
 }
 
-export async function setBuses(buses: ExtraBus[]): Promise<void> {
+/** Goes back to the buses SurgeShift chose for this day. */
+export async function resetPlan(): Promise<void> {
+  const { data, date } = get()
+  const plan = data!.plans.days.find((day) => day.date === date)
+  if (!plan) throw new Error(`There is no plan for ${date}`)
+  await applyBuses(plan.buses, false, plan)
+}
+
+export const setBuses = (buses: ExtraBus[]): Promise<void> => applyBuses(buses, true)
+
+async function applyBuses(buses: ExtraBus[], edited: boolean, known?: Expectation): Promise<void> {
   const { date, riders } = get()
   if (!riders) return
-  set({ buses, range: undefined, notice: undefined, error: undefined })
+  set({ buses, edited, expected: known, error: undefined })
   if (buses.length === 0) {
     set({
       planned: undefined,
@@ -157,18 +172,20 @@ export async function setBuses(buses: ExtraBus[]): Promise<void> {
     return
   }
   set({ working: 'plan' })
+  const current = () => get().buses === buses && get().date === date
   try {
     const run = await ask({ type: 'plan', date, buses })
     // Ignore the answer if the plan or the day changed while it was being worked out.
-    if (get().buses !== buses || get().date !== date) return
+    if (!current()) return
     set({
       planned: replayOf(run, riders),
       showing: 'planned',
       working: undefined,
       selection: keptSelection(get().selection, get().scheduled),
     })
-    const range = await ask({ type: 'range', date, buses })
-    if (get().buses === buses && get().date === date) set({ range })
+    if (known) return
+    const expected = await ask({ type: 'expect', date, buses })
+    if (current()) set({ expected })
   } catch (error) {
     fail(error)
   }
@@ -178,26 +195,6 @@ let busesAdded = 0
 
 export function addBus(bus: Omit<ExtraBus, 'id'>): Promise<void> {
   return setBuses([...get().buses, { ...bus, id: `extra-${++busesAdded}` }])
-}
-
-export async function addSuggestedBus(): Promise<void> {
-  const { date, buses } = get()
-  set({ working: 'suggest', notice: undefined })
-  try {
-    const bus = await ask({ type: 'suggest', date, buses })
-    if (get().buses !== buses || get().date !== date) return
-    if (bus) {
-      await addBus(bus)
-      clock.seek(bus.start + 1800)
-    } else {
-      set({
-        working: undefined,
-        notice: 'No other single bus would save at least two rider hours for each hour it runs.',
-      })
-    }
-  } catch (error) {
-    fail(error)
-  }
 }
 
 export const select = (selection: Selection | undefined): void => set({ selection })
@@ -221,8 +218,21 @@ function keptSelection(selection: Selection | undefined, scheduled: Replay | und
 
 /** Jumps the map and the clock to a moment at a stop. */
 export function goTo(area: number, time: number): void {
+  const { network, areas } = get().data!
+  const stop = areas.ofStop.indexOf(area)
+  moveTo(network.stops[stop]!.position, time, 17.5)
+  set({ selection: { kind: 'stop', area } })
+}
+
+/** Shows the streets around a game, 45 minutes before it starts. */
+export function goToEvent(game: GameDay): void {
+  moveTo(game.position, game.start - 45 * 60, 15.7)
+  set({ selection: undefined })
+}
+
+function moveTo(position: LngLat, time: number, zoom: number): void {
   clock.seek(time)
-  set({ focus: { area }, selection: { kind: 'stop', area } })
+  set({ focus: { position, zoom } })
   // On a phone the map may have scrolled away.
   document.querySelector('.stage')?.scrollIntoView({ block: 'nearest' })
 }

@@ -1,5 +1,6 @@
 import * as maplibregl from 'maplibre-gl'
 import mapWorkerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url'
+import { formatClock } from '../../core/time.ts'
 import { clock } from '../clock.ts'
 import type { CityData, Replay, Selection } from '../store.ts'
 import { platformsServed, type Platform } from './platforms.ts'
@@ -44,6 +45,7 @@ export class CityMap {
   private pointer: { x: number; y: number } | undefined
   private lifts = new Map<number, number>()
   private lastStops = 0
+  private games: maplibregl.Marker[] = []
   private readonly shelters = new StopLayer()
   private platforms: Platform[] = []
   /** People drawn at each stop, easing toward the true number. */
@@ -76,7 +78,7 @@ export class CityMap {
       canvasContextAttributes: { antialias: true },
     })
     this.map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), 'top-left')
-    this.map.addControl(new maplibregl.AttributionControl({ compact: true }), 'bottom-left')
+    this.map.addControl(new maplibregl.AttributionControl({ compact: true }), 'bottom-right')
     this.map.on('style.load', () => this.addLayers())
     this.map.on('error', ({ error }) => {
       if (/openfreemap|fetch/i.test(error.message)) this.handlers.onTilesFailed()
@@ -105,10 +107,26 @@ export class CityMap {
     this.replay = replay
     this.selection = selection
     this.date = date
+    this.showGames()
     this.lastStops = 0
     if (!this.ready) return
     if (newDay) this.refreshRoutes()
     else this.styleRoutes()
+  }
+
+  /** Marks the venue of any game that day. */
+  private showGames(): void {
+    for (const marker of this.games) marker.remove()
+    this.games = this.data.places.games
+      .filter((game) => game.date === this.date)
+      .map((game) => {
+        const element = document.createElement('div')
+        element.className = 'event-pin'
+        element.textContent = `${game.name}, ${formatClock(game.start)}`
+        return new maplibregl.Marker({ element, anchor: 'bottom' })
+          .setLngLat(game.position)
+          .addTo(this.map)
+      })
   }
 
   private updateHover(): void {
@@ -119,11 +137,10 @@ export class CityMap {
     this.handlers.onHover(target && { x: this.pointer.x, y: this.pointer.y, nearEdge, target })
   }
 
-  flyToStop(area: number): void {
-    const point = stopPoints(this.data.network, this.data.areas).features[area]!
+  flyTo(position: [number, number], zoom: number): void {
     this.map.flyTo({
-      center: point.geometry.coordinates as [number, number],
-      zoom: Math.max(17.5, this.map.getZoom()),
+      center: position,
+      zoom,
       // Keep the stop clear of the details panel.
       padding: this.map.getContainer().clientWidth > 700 ? { right: 340 } : { bottom: 200 },
       duration: matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 1400,
